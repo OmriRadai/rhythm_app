@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>rhythm_app - Cuban Rhythms Clock Visualizer</title>
+  <style>
+    :root {
+      --bg: #0d1017;
+      --card-bg: #161b26;
+      --card-inner: #0f131d;
+      --text: #f0f2f5;
+      --text-muted: #8391a7;
+      --border: #232b3e;
+      --clock-ring: #232b3d;
+      --clock-ray-main: #43506d;
+      --clock-ray-sub: #283146;
+      --badge-bg: #141722;
+      --badge-border: #343d54;
+      --badge-text: #ffffff;
+      --sub-text: #515e77;
+      --accent: #00d2be;
+      --gold: #f5a623;
+      --scan-color: rgba(255, 255, 255, 0.5);
+
+      /* Dark Mode Palette */
+      --c-clave: #F5A623;
+      --c-guiro: #00d2be;
+      --c-bongos: #4A90E2;
+      --c-congas: #BD10E0;
+      --c-campana: #7ED321;
+      --c-bass: #FF5252;
+    }
+
+    [data-theme="light"] {
+      --bg: #dde2ea;
+      --card-bg: #edf1f7;
+      --card-inner: #e2e7ef;
+      --text: #192231;
+      --text-muted: #566479;
+      --border: #c4cddb;
+      --clock-ring: #b8c3d3;
+      --clock-ray-main: #677893;
+      --clock-ray-sub: #93a2b8;
+      --badge-bg: #edf1f7;
+      --badge-border: #93a2b8;
+      --badge-text: #192231;
+      --sub-text: #677893;
+      --accent: #00877a;
+      --gold: #b86e00;
+      --scan-color: rgba(25, 34, 49, 0.45);
+
+      /* Muted Light Mode Palette */
+      --c-clave: #b86e00;
+      --c-guiro: #00877a;
+      --c-bongos: #2563eb;
+      --c-congas: #8e14a8;
+      --c-campana: #4d8e0e;
+      --c-bass: #c52222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px 16px;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-layout {
+      width: 100%;
+      max-width: 990px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Genre Navigation Bar */
+    .genre-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .genre-nav-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .genre-tab-btn {
+      background: var(--card-inner);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .genre-tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Top Metronome & Transport Bar */
+    .transport-bar {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .transport-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-play {
+      background: #009975;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-play.playing {
+      background: #c52222;
+    }
+
+    .bpm-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bpm-control label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .bpm-input {
+      width: 52px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 4px 6px;
+      font-size: 0.9rem;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .bpm-slider {
+      width: 90px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .metro-hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-inner);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .metro-pulse {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.06s ease;
+    }
+
+    .metro-pulse.active-beat {
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .metro-pulse.active-accent {
+      background: #e04545;
+      box-shadow: 0 0 12px #e04545;
+    }
+
+    .metro-display-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+      min-width: 24px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .toggle-pill {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--card-bg);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .theme-btn {
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Main Stage Grid */
+    .main-stage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (min-width: 840px) {
+      .main-stage-grid {
+        display: grid;
+        grid-template-columns: 1fr 370px;
+        align-items: start;
+      }
+    }
+
+    .stage-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #stage-container {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .controls-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .controls-header span {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .quick-btn {
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .instrument-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toggle-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card-inner);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 8px 10px;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-card.active {
+      border-color: currentColor;
+      background: rgba(125, 125, 125, 0.07);
+    }
+
+    .toggle-card:not(.active) {
+      opacity: 0.35;
+    }
+
+    .toggle-card-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .legend-icon {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .inst-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .inst-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .inst-pattern {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .mode-switch-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 4px;
+      border-top: 1px solid rgba(125, 125, 125, 0.15);
+    }
+
+    .mode-pill {
+      display: flex;
+      background: var(--card-bg);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-pill-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .mode-pill-btn.active {
+      background: var(--card-inner);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* SVG Elements Styling */
+    .clock-number {
+      font-size: 15px;
+      font-weight: 800;
+      fill: var(--badge-text);
+      text-anchor: middle;
+      dominant-baseline: central;
+      transition: fill 0.1s ease;
+    }
+
+    .clock-sub-number {
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--sub-text);
+      text-anchor: middle;
+      dominant-baseline: central;
+      transition: fill 0.1s ease;
+    }
+
+    .clock-number.active-count {
+      fill: var(--accent);
+      font-size: 18px;
+    }
+
+    .clock-sub-number.active-count {
+      fill: var(--gold);
+      font-size: 13px;
+    }
+
+    .lit-hit {
+      filter: drop-shadow(0 0 6px currentColor) brightness(1.6) !important;
+    }
+
+    .lit-arc {
+      filter: drop-shadow(0 0 8px currentColor) brightness(1.5) !important;
+      stroke-width: 9px !important;
+    }
+
+    .ghost-stroke {
+      opacity: 0.36;
+      stroke-dasharray: 2 2;
+    }
+
+    .lit-ghost {
+      filter: drop-shadow(0 0 5px currentColor) brightness(1.8) !important;
+      opacity: 1 !important;
+    }
+
+    .scan-hand {
+      stroke: var(--scan-color);
+      stroke-width: 1.5;
+      stroke-dasharray: 2 4;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    
+    <!-- Genre Switcher Tab Bar -->
+    <div class="genre-nav-bar">
+      <span class="genre-nav-label">Genre:</span>
+      <button id="genre-tab-son" class="genre-tab-btn active" onclick="switchGenre('son')">Cuban Son</button>
+      <button id="genre-tab-salsa" class="genre-tab-btn" onclick="switchGenre('salsa')">Salsa Moderno</button>
+    </div>
+
+    <!-- Metronome & Transport Bar -->
+    <div class="transport-bar">
+      <div class="transport-section">
+        <button id="play-btn" class="btn-play" onclick="togglePlay()">
+          <span id="play-icon">▶</span>
+          <span id="play-text">PLAY</span>
+        </button>
+
+        <div class="bpm-control">
+          <label for="bpm-num">BPM</label>
+          <input type="number" id="bpm-num" class="bpm-input" min="60" max="280" value="160" onchange="updateBpm(this.value)">
+          <input type="range" id="bpm-slider" class="bpm-slider" min="80" max="240" value="160" oninput="updateBpm(this.value)">
+        </div>
+      </div>
+
+      <div class="transport-section">
+        <div class="toggle-pill">
+          <button id="sub-quarter" class="pill-btn active" onclick="setSubdivision('quarter')">4 Quarters (1,3,5,7)</button>
+          <button id="sub-eighth" class="pill-btn" onclick="setSubdivision('eighth')">8 Beats (1-8)</button>
+        </div>
+
+        <button id="accent-toggle-btn" class="pill-btn active" onclick="toggleAccentOne()">Accent 1: ON</button>
+
+        <div class="metro-hud">
+          <div id="metro-pulse" class="metro-pulse"></div>
+          <div id="metro-text" class="metro-display-text">-</div>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:5px; font-size:0.75rem; color:var(--text-muted); font-weight:600;">
+          <input type="checkbox" id="audio-tick-toggle" style="accent-color: var(--accent); cursor:pointer;" checked>
+          <span>Tick</span>
+        </label>
+
+        <button id="theme-btn" class="theme-btn" onclick="toggleTheme()">☀️ Light</button>
+      </div>
+    </div>
+
+    <!-- Main Visual Stage Grid -->
+    <div class="main-stage-grid">
+      <div class="stage-wrapper">
+        <div id="stage-container">
+          <svg id="clock-svg" viewBox="-240 -240 480 480"></svg>
+        </div>
+      </div>
+
+      <!-- Instrument Controls Panel -->
+      <div class="controls-panel">
+        <div class="controls-header">
+          <span id="panel-genre-title">Son Instruments</span>
+          <div style="display:flex; gap:6px;">
+            <button class="quick-btn" onclick="setAll(true)">All ON</button>
+            <button class="quick-btn" onclick="setAll(false)">All OFF</button>
+          </div>
+        </div>
+        <div class="instrument-grid" id="controls-grid"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // 16-step grid: 8 Beats (0, 2, 4, 6, 8, 10, 12, 14) + 8 Offbeats "&" (1, 3, 5, 7, 9, 11, 13, 15)
+    const TOTAL_STEPS = 16;
+    const STEP_ANGLE = 360 / TOTAL_STEPS; // 22.5 deg per subdivision
+
+    function stepToAngle(step) {
+      return -90 + step * STEP_ANGLE;
+    }
+
+    function polarToCartesian(angleDeg, radius) {
+      const rad = (angleDeg * Math.PI) / 180;
+      return {
+        x: radius * Math.cos(rad),
+        y: radius * Math.sin(rad)
+      };
+    }
+
+    function describeArc(startAngle, endAngle, radius) {
+      const safeStart = startAngle + 1.2;
+      const safeEnd = endAngle - 1.2;
+      const start = polarToCartesian(safeStart, radius);
+      const end = polarToCartesian(safeEnd, radius);
+      const arcSweep = (safeEnd - safeStart) <= 180 ? 0 : 1;
+      return `M ${start.x} ${start.y} A ${radius} ${radius} 0 ${arcSweep} 1 ${end.x} ${end.y}`;
+    }
+
+    /* ==========================================================
+       GENRES & INSTRUMENTS DATA CATALOG
+       ========================================================== */
+    const GENRES = {
+      son: {
+        id: "son",
+        title: "Cuban Son",
+        instruments: {
+          clave: {
+            name: "Clave (2-3)",
+            desc: "2, 3 | 5, 6&, 8",
+            color: "var(--c-clave)",
+            active: true,
+            radius: 116,
+            hasModes: false,
+            strokes: [
+              { step: 2, shape: "rect_block" },
+              { step: 4, shape: "rect_block" },
+              { step: 8, shape: "rect_block" },
+              { step: 11, shape: "rect_block" },
+              { step: 14, shape: "rect_block" }
+            ]
+          },
+          guiro: {
+            name: "Güiro / Maracas",
+            desc: "Long 1,3,5,7 | Shorts 2,4,6,8 & &s",
+            color: "var(--c-guiro)",
+            active: true,
+            radius: 172,
+            hasModes: false,
+            strokes: [
+              { step: 0, duration: 1, type: "arc" },
+              { step: 4, duration: 1, type: "arc" },
+              { step: 8, duration: 1, type: "arc" },
+              { step: 12, duration: 1, type: "arc" },
+              { step: 2, shape: "triangle_up" },
+              { step: 3, shape: "triangle_up" },
+              { step: 6, shape: "triangle_up" },
+              { step: 7, shape: "triangle_up" },
+              { step: 10, shape: "triangle_up" },
+              { step: 11, shape: "triangle_up" },
+              { step: 14, shape: "triangle_up" },
+              { step: 15, shape: "triangle_up" }
+            ]
+          },
+          bongos: {
+            name: "Bongos (Martillo)",
+            desc: "Slaps 1,3,5,7 | Open 2,4,6,8",
+            color: "var(--c-bongos)",
+            active: true,
+            radius: 156,
+            hasModes: true,
+            mode: "accents",
+            strokes: [
+              { step: 0, shape: "circle_slap", isAccent: true },
+              { step: 2, shape: "diamond_high", isAccent: true },
+              { step: 4, shape: "circle_slap", isAccent: true },
+              { step: 6, shape: "circle_low", isAccent: true },
+              { step: 8, shape: "circle_slap", isAccent: true },
+              { step: 10, shape: "diamond_high", isAccent: true },
+              { step: 12, shape: "circle_slap", isAccent: true },
+              { step: 14, shape: "circle_low", isAccent: true }
+            ],
+            ghostStrokes: [1, 3, 5, 7, 9, 11, 13, 15].map(step => ({ step, shape: "ghost_dot", isGhost: true }))
+          },
+          congas: {
+            name: "Congas (Tumbao)",
+            desc: "Slap 2,6 | Open 4, 4&, 8",
+            color: "var(--c-congas)",
+            active: true,
+            radius: 190,
+            hasModes: true,
+            mode: "accents",
+            strokes: [
+              { step: 2, shape: "slap_cross", isAccent: true },     // 2 Slap
+              { step: 6, shape: "conga_open_high", isAccent: true }, // 4 Open
+              { step: 7, shape: "conga_open_high", isAccent: true }, // 4& Open
+              { step: 10, shape: "slap_cross", isAccent: true },    // 6 Slap
+              { step: 14, shape: "conga_open_high", isAccent: true } // 8 Open
+            ],
+            ghostStrokes: [0, 1, 3, 4, 5, 8, 9, 11, 12, 13, 15].map(step => ({ step, shape: "ghost_dot", isGhost: true }))
+          },
+          campana: {
+            name: "Campana (Bongo Bell)",
+            desc: "Low 1,3,5,7 | High 2, 4-4&, 6-6&, 8-8&",
+            color: "var(--c-campana)",
+            active: true,
+            radius: 208,
+            hasModes: false,
+            strokes: [
+              { step: 0, shape: "square_low" },
+              { step: 4, shape: "square_low" },
+              { step: 8, shape: "square_low" },
+              { step: 12, shape: "square_low" },
+              { step: 2, shape: "dot_high" },
+              { step: 6, shape: "dot_high" },
+              { step: 7, shape: "dot_high" },
+              { step: 10, shape: "dot_high" },
+              { step: 11, shape: "dot_high" },
+              { step: 14, shape: "dot_high" },
+              { step: 15, shape: "dot_high" }
+            ]
+          },
+          bass: {
+            name: "Bass (Tumbao)",
+            desc: "Sustained: & of 2, 4 (long), & of 6, 8 (long)",
+            color: "var(--c-bass)",
+            active: true,
+            radius: 96,
+            hasModes: false,
+            strokes: [
+              { step: 3, duration: 2, type: "arc" },  // 2& into 3
+              { step: 6, duration: 3, type: "arc" },  // 4 through 5
+              { step: 11, duration: 2, type: "arc" }, // 6& into 7
+              { step: 14, duration: 3, type: "arc" }  // 8 through 1
+            ]
+          }
+        }
+      },
+      salsa: {
+        id: "salsa",
+        title: "Salsa Moderno",
+        instruments: {
+          clave: {
+            name: "Clave (2-3)",
+            desc: "2, 3 | 5, 6&, 8",
+            color: "var(--c-clave)",
+            active: true,
+            radius: 114,
+            hasModes: false,
+            strokes: [
+              { step: 2, shape: "rect_block" },
+              { step: 4, shape: "rect_block" },
+              { step: 8, shape: "rect_block" },
+              { step: 11, shape: "rect_block" },
+              { step: 14, shape: "rect_block" }
+            ]
+          },
+          congas_salsa: {
+            name: "Congas (Two-Drum Tumbao)",
+            desc: "Slaps 2,6 | High 4,4&, 8,8& | Low 6&,7",
+            color: "var(--c-congas)",
+            active: true,
+            radius: 174,
+            hasModes: true,
+            mode: "accents",
+            strokes: [
+              { step: 2, shape: "slap_cross", isAccent: true },       // 2 Slap
+              { step: 6, shape: "conga_open_high", isAccent: true },  // 4 High Open
+              { step: 7, shape: "conga_open_high", isAccent: true },  // 4& High Open
+              { step: 10, shape: "slap_cross", isAccent: true },      // 6 Slap
+              { step: 11, shape: "conga_open_low", isAccent: true },  // 6& Low Open (Tumbadora)
+              { step: 12, shape: "conga_open_low", isAccent: true },  // 7 Low Open (Tumbadora)
+              { step: 14, shape: "conga_open_high", isAccent: true }, // 8 High Open
+              { step: 15, shape: "conga_open_high", isAccent: true }  // 8& High Open
+            ],
+            ghostStrokes: [0, 1, 3, 4, 5, 8, 9, 13].map(step => ({ step, shape: "ghost_dot", isGhost: true }))
+          },
+          timbales_cascara: {
+            name: "Timbales (Cáscara 2-3)",
+            desc: "Accents: 1, 2, 3& | 5, 6, 6&",
+            color: "var(--c-guiro)",
+            active: true,
+            radius: 192,
+            hasModes: true,
+            mode: "accents",
+            strokes: [
+              // Accented hits: 1, 2, 3& | 5, 6, 6&
+              { step: 0, shape: "triangle_accent", isAccent: true }, // 1 (Accent)
+              { step: 2, shape: "triangle_accent", isAccent: true }, // 2 (Accent)
+              { step: 4, shape: "triangle_tap", isAccent: true },    // 3
+              { step: 5, shape: "triangle_accent", isAccent: true }, // 3& (Accent)
+              { step: 7, shape: "triangle_tap", isAccent: true },    // 4&
+              { step: 8, shape: "triangle_accent", isAccent: true }, // 5 (Accent)
+              { step: 10, shape: "triangle_accent", isAccent: true },// 6 (Accent)
+              { step: 11, shape: "triangle_accent", isAccent: true },// 6& (Accent)
+              { step: 13, shape: "triangle_tap", isAccent: true },   // 7&
+              { step: 15, shape: "triangle_tap", isAccent: true }    // 8&
+            ],
+            ghostStrokes: [1, 3, 6, 9, 12, 14].map(step => ({ step, shape: "ghost_dot", isGhost: true }))
+          },
+          timbales_contracampana: {
+            name: "Timbales (Contracampana)",
+            desc: "Accents: 2, 4, 4& | 6&, 7",
+            color: "var(--c-campana)",
+            active: true,
+            radius: 210,
+            hasModes: false,
+            strokes: [
+              { step: 0, shape: "square_low" },                  // 1
+              { step: 2, shape: "campana_accent" },              // 2 (Accent)
+              { step: 4, shape: "square_low" },                  // 3
+              { step: 5, shape: "dot_high" },                    // 3&
+              { step: 6, shape: "campana_accent" },              // 4 (Accent)
+              { step: 7, shape: "campana_accent" },              // 4& (Accent)
+              { step: 9, shape: "dot_high" },                    // 5&
+              { step: 10, shape: "square_low" },                 // 6
+              { step: 11, shape: "campana_accent" },             // 6& (Accent)
+              { step: 12, shape: "campana_accent" },             // 7 (Accent)
+              { step: 14, shape: "square_low" },                 // 8
+              { step: 15, shape: "dot_high" }                    // 8&
+            ]
+          },
+          bongos_salsa: {
+            name: "Bongos (Verso / Martillo)",
+            desc: "Slaps 1,3,5,7 | Open 2,4,6,8",
+            color: "var(--c-bongos)",
+            active: true,
+            radius: 136,
+            hasModes: true,
+            mode: "accents",
+            strokes: [
+              { step: 0, shape: "circle_slap", isAccent: true },
+              { step: 2, shape: "diamond_high", isAccent: true },
+              { step: 4, shape: "circle_slap", isAccent: true },
+              { step: 6, shape: "circle_low", isAccent: true },
+              { step: 8, shape: "circle_slap", isAccent: true },
+              { step: 10, shape: "diamond_high", isAccent: true },
+              { step: 12, shape: "circle_slap", isAccent: true },
+              { step: 14, shape: "circle_low", isAccent: true }
+            ],
+            ghostStrokes: [1, 3, 5, 7, 9, 11, 13, 15].map(step => ({ step, shape: "ghost_dot", isGhost: true }))
+          },
+          campana_salsa: {
+            name: "Campana (Coro / Bongo Bell)",
+            desc: "Low 1,3,5,7 | High 2, 4-4&, 6-6&, 8-8&",
+            color: "var(--c-campana)",
+            active: true,
+            radius: 154,
+            hasModes: false,
+            strokes: [
+              { step: 0, shape: "square_low" },
+              { step: 4, shape: "square_low" },
+              { step: 8, shape: "square_low" },
+              { step: 12, shape: "square_low" },
+              { step: 2, shape: "dot_high" },
+              { step: 6, shape: "dot_high" },
+              { step: 7, shape: "dot_high" },
+              { step: 10, shape: "dot_high" },
+              { step: 11, shape: "dot_high" },
+              { step: 14, shape: "dot_high" },
+              { step: 15, shape: "dot_high" }
+            ]
+          },
+          bass_salsa: {
+            name: "Bass (Salsa Tumbao)",
+            desc: "Sustained: & of 2, 4 (long), & of 6, 8 (long)",
+            color: "var(--c-bass)",
+            active: true,
+            radius: 96,
+            hasModes: false,
+            strokes: [
+              { step: 3, duration: 2, type: "arc" },
+              { step: 6, duration: 3, type: "arc" },
+              { step: 11, duration: 2, type: "arc" },
+              { step: 14, duration: 3, type: "arc" }
+            ]
+          }
+        }
+      }
+    };
+
+    let currentGenreId = "son";
+    let instruments = GENRES[currentGenreId].instruments;
+
+    const svg = document.getElementById("clock-svg");
+    const controlsGrid = document.getElementById("controls-grid");
+
+    function renderClockFace() {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("id", "clock-background");
+
+      const mainCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      mainCircle.setAttribute("cx", "0");
+      mainCircle.setAttribute("cy", "0");
+      mainCircle.setAttribute("r", "136");
+      mainCircle.setAttribute("fill", "none");
+      mainCircle.setAttribute("stroke", "var(--clock-ring)");
+      mainCircle.setAttribute("stroke-width", "2");
+      g.appendChild(mainCircle);
+
+      for (let s = 0; s < TOTAL_STEPS; s++) {
+        const isDancerBeat = s % 2 === 0;
+        const beatNum = s / 2 + 1;
+        const angle = stepToAngle(s);
+
+        const rInner = isDancerBeat ? 128 : 132;
+        const rOuter = isDancerBeat ? 144 : 140;
+        const p1 = polarToCartesian(angle, rInner);
+        const p2 = polarToCartesian(angle, rOuter);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", p1.x);
+        line.setAttribute("y1", p1.y);
+        line.setAttribute("x2", p2.x);
+        line.setAttribute("y2", p2.y);
+        line.setAttribute("stroke", isDancerBeat ? "var(--clock-ray-main)" : "var(--clock-ray-sub)");
+        line.setAttribute("stroke-width", isDancerBeat ? "2" : "1");
+        g.appendChild(line);
+
+        const pText = polarToCartesian(angle, 136);
+
+        if (isDancerBeat) {
+          const badge = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          badge.setAttribute("cx", pText.x);
+          badge.setAttribute("cy", pText.y);
+          badge.setAttribute("r", "11");
+          badge.setAttribute("fill", "var(--badge-bg)");
+          badge.setAttribute("stroke", "var(--badge-border)");
+          badge.setAttribute("stroke-width", "1.5");
+          badge.setAttribute("id", `badge-step-${s}`);
+          g.appendChild(badge);
+
+          const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          text.setAttribute("x", pText.x);
+          text.setAttribute("y", pText.y + 0.5);
+          text.setAttribute("class", "clock-number");
+          text.setAttribute("id", `label-step-${s}`);
+          text.textContent = beatNum;
+          g.appendChild(text);
+        } else {
+          const textSub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          textSub.setAttribute("x", pText.x);
+          textSub.setAttribute("y", pText.y);
+          textSub.setAttribute("class", "clock-sub-number");
+          textSub.setAttribute("id", `label-step-${s}`);
+          textSub.textContent = "&";
+          g.appendChild(textSub);
+        }
+      }
+
+      const scanHand = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      scanHand.setAttribute("id", "scan-hand");
+      scanHand.setAttribute("x1", "0");
+      scanHand.setAttribute("y1", "0");
+      scanHand.setAttribute("x2", "0");
+      scanHand.setAttribute("y2", "-224");
+      scanHand.setAttribute("class", "scan-hand");
+      scanHand.setAttribute("visibility", "hidden");
+      g.appendChild(scanHand);
+
+      svg.appendChild(g);
+    }
+
+    function renderShapes() {
+      const existing = document.getElementById("instruments-layer");
+      if (existing) existing.remove();
+
+      const layer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      layer.setAttribute("id", "instruments-layer");
+
+      Object.entries(instruments).forEach(([key, inst]) => {
+        if (!inst.active) return;
+
+        const gInst = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        gInst.setAttribute("id", `inst-${key}`);
+
+        const orbit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        orbit.setAttribute("cx", "0");
+        orbit.setAttribute("cy", "0");
+        orbit.setAttribute("r", inst.radius);
+        orbit.setAttribute("fill", "none");
+        orbit.setAttribute("stroke", inst.color);
+        orbit.setAttribute("stroke-width", "0.75");
+        orbit.setAttribute("stroke-opacity", "0.22");
+        orbit.setAttribute("stroke-dasharray", "2 3");
+        gInst.appendChild(orbit);
+
+        let activeStrokes = [...inst.strokes];
+        if (inst.hasModes && inst.mode === "full" && inst.ghostStrokes) {
+          activeStrokes = activeStrokes.concat(inst.ghostStrokes);
+        }
+
+        activeStrokes.forEach((stroke, idx) => {
+          const startAngle = stepToAngle(stroke.step);
+          const elemId = `hit-${key}-${idx}`;
+          const pos = polarToCartesian(startAngle, inst.radius);
+
+          if (stroke.type === "arc") {
+            const endAngle = startAngle + stroke.duration * STEP_ANGLE;
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", describeArc(startAngle, endAngle, inst.radius));
+            path.setAttribute("class", "note-hit");
+            path.setAttribute("id", elemId);
+            path.setAttribute("stroke", inst.color);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke-linecap", "round");
+            path.setAttribute("stroke-width", key.includes("bass") ? "7" : "5");
+            path.setAttribute("stroke-opacity", "0.95");
+            path.dataset.step = stroke.step;
+            path.dataset.duration = stroke.duration;
+            gInst.appendChild(path);
+
+            const startPt = polarToCartesian(startAngle + 1.2, inst.radius);
+            const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot.setAttribute("cx", startPt.x);
+            dot.setAttribute("cy", startPt.y);
+            dot.setAttribute("r", key.includes("bass") ? "4.5" : "3.5");
+            dot.setAttribute("fill", inst.color);
+            gInst.appendChild(dot);
+            return;
+          }
+
+          let el;
+          switch (stroke.shape) {
+            case "rect_block": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+              el.setAttribute("x", pos.x - 4);
+              el.setAttribute("y", pos.y - 7);
+              el.setAttribute("width", "8");
+              el.setAttribute("height", "14");
+              el.setAttribute("rx", "2");
+              el.setAttribute("fill", inst.color);
+              el.setAttribute("transform", `rotate(${startAngle + 90} ${pos.x} ${pos.y})`);
+              break;
+            }
+
+            case "slap_cross": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+              const l1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+              l1.setAttribute("x1", pos.x - 4); l1.setAttribute("y1", pos.y - 4);
+              l1.setAttribute("x2", pos.x + 4); l1.setAttribute("y2", pos.y + 4);
+              l1.setAttribute("stroke", inst.color);
+              l1.setAttribute("stroke-width", "3");
+              l1.setAttribute("stroke-linecap", "round");
+              const l2 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+              l2.setAttribute("x1", pos.x - 4); l2.setAttribute("y1", pos.y + 4);
+              l2.setAttribute("x2", pos.x + 4); l2.setAttribute("y2", pos.y - 4);
+              l2.setAttribute("stroke", inst.color);
+              l2.setAttribute("stroke-width", "3");
+              l2.setAttribute("stroke-linecap", "round");
+              el.appendChild(l1);
+              el.appendChild(l2);
+              break;
+            }
+
+            case "conga_open_high": {
+              // High Open Tone (Conga): Crisp solid circle
+              el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              el.setAttribute("cx", pos.x);
+              el.setAttribute("cy", pos.y);
+              el.setAttribute("r", "5");
+              el.setAttribute("fill", inst.color);
+              break;
+            }
+
+            case "conga_open_low": {
+              // Low Open Tone (Tumbadora): Bullseye / Concentric Double Circle
+              el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+              const cOuter = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              cOuter.setAttribute("cx", pos.x);
+              cOuter.setAttribute("cy", pos.y);
+              cOuter.setAttribute("r", "6.5");
+              cOuter.setAttribute("fill", "none");
+              cOuter.setAttribute("stroke", inst.color);
+              cOuter.setAttribute("stroke-width", "2");
+              const cInner = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              cInner.setAttribute("cx", pos.x);
+              cInner.setAttribute("cy", pos.y);
+              cInner.setAttribute("r", "3.2");
+              cInner.setAttribute("fill", inst.color);
+              el.appendChild(cOuter);
+              el.appendChild(cInner);
+              break;
+            }
+
+            case "triangle_accent": {
+              // Cáscara Accented Hit: Large solid triangle
+              el = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+              el.setAttribute("points", `${pos.x - 4.5},${pos.y + 5} ${pos.x + 4.5},${pos.y + 5} ${pos.x},${pos.y - 5}`);
+              el.setAttribute("fill", inst.color);
+              el.setAttribute("transform", `rotate(${startAngle + 90} ${pos.x} ${pos.y})`);
+              break;
+            }
+
+            case "triangle_tap": {
+              // Cáscara Secondary Stroke: Hollow outline triangle
+              el = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+              el.setAttribute("points", `${pos.x - 3.5},${pos.y + 4} ${pos.x + 3.5},${pos.y + 4} ${pos.x},${pos.y - 4}`);
+              el.setAttribute("fill", "none");
+              el.setAttribute("stroke", inst.color);
+              el.setAttribute("stroke-width", "1.8");
+              el.setAttribute("transform", `rotate(${startAngle + 90} ${pos.x} ${pos.y})`);
+              break;
+            }
+
+            case "campana_accent": {
+              // Contracampana Accent Hit: Solid bell badge
+              el = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+              el.setAttribute("x", pos.x - 5.5);
+              el.setAttribute("y", pos.y - 5.5);
+              el.setAttribute("width", "11");
+              el.setAttribute("height", "11");
+              el.setAttribute("rx", "2.5");
+              el.setAttribute("fill", inst.color);
+              break;
+            }
+
+            case "triangle_up": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+              el.setAttribute("points", `${pos.x - 3.5},${pos.y + 4} ${pos.x + 3.5},${pos.y + 4} ${pos.x},${pos.y - 4}`);
+              el.setAttribute("fill", inst.color);
+              el.setAttribute("transform", `rotate(${startAngle + 90} ${pos.x} ${pos.y})`);
+              break;
+            }
+
+            case "circle_slap": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              el.setAttribute("cx", pos.x);
+              el.setAttribute("cy", pos.y);
+              el.setAttribute("r", "3.8");
+              el.setAttribute("fill", "var(--bg)");
+              el.setAttribute("stroke", inst.color);
+              el.setAttribute("stroke-width", "2.2");
+              break;
+            }
+
+            case "diamond_high": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+              el.setAttribute("points", `${pos.x},${pos.y - 4.5} ${pos.x + 4.5},${pos.y} ${pos.x},${pos.y + 4.5} ${pos.x - 4.5},${pos.y}`);
+              el.setAttribute("fill", inst.color);
+              break;
+            }
+
+            case "circle_low": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              el.setAttribute("cx", pos.x);
+              el.setAttribute("cy", pos.y);
+              el.setAttribute("r", "5.5");
+              el.setAttribute("fill", inst.color);
+              break;
+            }
+
+            case "square_low": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+              el.setAttribute("x", pos.x - 4.5);
+              el.setAttribute("y", pos.y - 4.5);
+              el.setAttribute("width", "9");
+              el.setAttribute("height", "9");
+              el.setAttribute("rx", "1.5");
+              el.setAttribute("fill", inst.color);
+              break;
+            }
+
+            case "dot_high": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              el.setAttribute("cx", pos.x);
+              el.setAttribute("cy", pos.y);
+              el.setAttribute("r", "2.8");
+              el.setAttribute("fill", inst.color);
+              break;
+            }
+
+            case "ghost_dot": {
+              el = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+              el.setAttribute("cx", pos.x);
+              el.setAttribute("cy", pos.y);
+              el.setAttribute("r", "2.4");
+              el.setAttribute("fill", "none");
+              el.setAttribute("stroke", inst.color);
+              el.setAttribute("stroke-width", "1.5");
+              el.setAttribute("class", "ghost-stroke");
+              break;
+            }
+          }
+
+          if (el) {
+            el.setAttribute("id", elemId);
+            el.dataset.step = stroke.step;
+            if (stroke.isGhost) el.dataset.isGhost = "true";
+            gInst.appendChild(el);
+          }
+        });
+
+        layer.appendChild(gInst);
+      });
+
+      svg.appendChild(layer);
+    }
+
+    function buildControls() {
+      controlsGrid.innerHTML = "";
+      document.getElementById("panel-genre-title").textContent = `${GENRES[currentGenreId].title} Patterns`;
+
+      Object.entries(instruments).forEach(([key, inst]) => {
+        const card = document.createElement("div");
+        card.className = `toggle-card ${inst.active ? "active" : ""}`;
+        card.style.color = inst.color;
+
+        let modeHtml = "";
+        if (inst.hasModes) {
+          modeHtml = `
+            <div class="mode-switch-wrapper" onclick="event.stopPropagation()">
+              <div class="mode-pill">
+                <button class="mode-pill-btn ${inst.mode === 'accents' ? 'active' : ''}" onclick="setInstrumentMode('${key}', 'accents')">Accents</button>
+                <button class="mode-pill-btn ${inst.mode === 'full' ? 'active' : ''}" onclick="setInstrumentMode('${key}', 'full')">Full Pattern</button>
+              </div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="toggle-card-main" onclick="toggleInstrument('${key}')">
+            <div class="legend-icon" style="background-color: ${inst.color};"></div>
+            <div class="inst-info">
+              <span class="inst-name">${inst.name}</span>
+              <span class="inst-pattern">${inst.hasModes && inst.mode === 'full' ? 'Full Pattern with Ghost Notes' : inst.desc}</span>
+            </div>
+          </div>
+          ${modeHtml}
+        `;
+        controlsGrid.appendChild(card);
+      });
+    }
+
+    function switchGenre(genreId) {
+      if (!GENRES[genreId]) return;
+      currentGenreId = genreId;
+      instruments = GENRES[genreId].instruments;
+
+      document.getElementById("genre-tab-son").classList.toggle("active", genreId === "son");
+      document.getElementById("genre-tab-salsa").classList.toggle("active", genreId === "salsa");
+
+      buildControls();
+      renderShapes();
+    }
+
+    function toggleInstrument(key) {
+      instruments[key].active = !instruments[key].active;
+      buildControls();
+      renderShapes();
+    }
+
+    function setInstrumentMode(key, mode) {
+      if (instruments[key]) {
+        instruments[key].mode = mode;
+        buildControls();
+        renderShapes();
+      }
+    }
+
+    function setAll(state) {
+      Object.keys(instruments).forEach(k => instruments[k].active = state);
+      buildControls();
+      renderShapes();
+    }
+
+    /* THEME MANAGER (DARK / MUTED STUDIO LIGHT) */
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("rhythm_app_theme", next);
+
+      const btn = document.getElementById("theme-btn");
+      btn.textContent = next === "light" ? "🌙 Dark" : "☀️ Light";
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem("rhythm_app_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      const btn = document.getElementById("theme-btn");
+      btn.textContent = savedTheme === "light" ? "🌙 Dark" : "☀️ Light";
+    }
+
+    /* ENGINE & METRONOME TIMING */
+    let isPlaying = false;
+    let bpm = 160;
+    let subdivisionMode = "quarter";
+    let accentBeatOne = true;
+    let currentStep = 0;
+    let timerId = null;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAccentOne() {
+      accentBeatOne = !accentBeatOne;
+      const btn = document.getElementById("accent-toggle-btn");
+      btn.textContent = `Accent 1: ${accentBeatOne ? "ON" : "OFF"}`;
+      btn.classList.toggle("active", accentBeatOne);
+    }
+
+    function playClick(isBeatOne, shouldClick) {
+      if (!document.getElementById("audio-tick-toggle").checked || !audioCtx || !shouldClick) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (isBeatOne && accentBeatOne) {
+        osc.frequency.setValueAtTime(1400, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+      } else {
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      }
+
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.04);
+    }
+
+    function updateBpm(val) {
+      bpm = Math.max(60, Math.min(280, parseInt(val) || 160));
+      document.getElementById("bpm-num").value = bpm;
+      document.getElementById("bpm-slider").value = bpm;
+
+      if (isPlaying) {
+        restartTimer();
+      }
+    }
+
+    function setSubdivision(mode) {
+      subdivisionMode = mode;
+      document.getElementById("sub-quarter").classList.toggle("active", mode === "quarter");
+      document.getElementById("sub-eighth").classList.toggle("active", mode === "eighth");
+    }
+
+    function togglePlay() {
+      initAudio();
+      isPlaying = !isPlaying;
+
+      const btn = document.getElementById("play-btn");
+      const icon = document.getElementById("play-icon");
+      const txt = document.getElementById("play-text");
+      const scanHand = document.getElementById("scan-hand");
+
+      if (isPlaying) {
+        btn.classList.add("playing");
+        icon.textContent = "■";
+        txt.textContent = "STOP";
+        scanHand.setAttribute("visibility", "visible");
+        currentStep = 0;
+        step();
+        restartTimer();
+      } else {
+        btn.classList.remove("playing");
+        icon.textContent = "▶";
+        txt.textContent = "PLAY";
+        scanHand.setAttribute("visibility", "hidden");
+        clearTimeout(timerId);
+        resetHighlights();
+      }
+    }
+
+    function restartTimer() {
+      clearTimeout(timerId);
+      const stepDurationMs = (60000 / bpm) / 2;
+      timerId = setInterval(step, stepDurationMs);
+    }
+
+    function step() {
+      const isBeatOne = currentStep === 0;
+      const isDancerBeat = currentStep % 2 === 0;
+      const circleBeatNum = (currentStep / 2) + 1;
+      const isMusicalQuarter = currentStep % 4 === 0;
+
+      let shouldTick = false;
+      if (subdivisionMode === "quarter" && isMusicalQuarter) {
+        shouldTick = true;
+      } else if (subdivisionMode === "eighth" && isDancerBeat) {
+        shouldTick = true;
+      }
+
+      const pulseEl = document.getElementById("metro-pulse");
+      const metroText = document.getElementById("metro-text");
+
+      if (shouldTick) {
+        metroText.textContent = circleBeatNum;
+        pulseEl.className = isBeatOne && accentBeatOne ? "metro-pulse active-accent" : "metro-pulse active-beat";
+        setTimeout(() => {
+          pulseEl.className = "metro-pulse";
+        }, (60000 / bpm / 2) * 0.5);
+      }
+
+      playClick(isBeatOne, shouldTick);
+
+      const angle = stepToAngle(currentStep);
+      const scanHand = document.getElementById("scan-hand");
+      scanHand.setAttribute("transform", `rotate(${angle + 90})`);
+
+      document.querySelectorAll(".clock-number, .clock-sub-number").forEach(el => el.classList.remove("active-count"));
+      const activeLabel = document.getElementById(`label-step-${currentStep}`);
+      if (activeLabel) activeLabel.classList.add("active-count");
+
+      highlightInstrumentHits(currentStep);
+
+      currentStep = (currentStep + 1) % TOTAL_STEPS;
+    }
+
+    function highlightInstrumentHits(stepIdx) {
+      document.querySelectorAll(".lit-hit, .lit-ghost").forEach(el => {
+        el.classList.remove("lit-hit", "lit-ghost");
+      });
+
+      Object.entries(instruments).forEach(([key, inst]) => {
+        if (!inst.active) return;
+
+        let activeStrokes = [...inst.strokes];
+        if (inst.hasModes && inst.mode === "full" && inst.ghostStrokes) {
+          activeStrokes = activeStrokes.concat(inst.ghostStrokes);
+        }
+
+        activeStrokes.forEach((stroke, idx) => {
+          const elem = document.getElementById(`hit-${key}-${idx}`);
+          if (!elem) return;
+
+          if (stroke.type === "arc") {
+            const start = stroke.step;
+            const end = (stroke.step + stroke.duration) % TOTAL_STEPS;
+            const isInside = end > start
+              ? (stepIdx >= start && stepIdx < end)
+              : (stepIdx >= start || stepIdx < end);
+
+            if (isInside) {
+              elem.classList.add("lit-arc");
+            } else {
+              elem.classList.remove("lit-arc");
+            }
+          } else {
+            if (stroke.step === stepIdx) {
+              if (stroke.isGhost) {
+                elem.classList.add("lit-ghost");
+                setTimeout(() => {
+                  elem.classList.remove("lit-ghost");
+                }, (60000 / bpm / 2) * 0.8);
+              } else {
+                elem.classList.add("lit-hit");
+                setTimeout(() => {
+                  elem.classList.remove("lit-hit");
+                }, (60000 / bpm / 2) * 0.85);
+              }
+            }
+          }
+        });
+      });
+    }
+
+    function resetHighlights() {
+      document.querySelectorAll(".lit-hit, .lit-arc, .lit-ghost, .active-count").forEach(el => {
+        el.classList.remove("lit-hit", "lit-arc", "lit-ghost", "active-count");
+      });
+      document.getElementById("metro-text").textContent = "-";
+      document.getElementById("metro-pulse").className = "metro-pulse";
+    }
+
+    // Initialize
+    initTheme();
+    renderClockFace();
+    buildControls();
+    renderShapes();
+  </script>
+</body>
+</html>
