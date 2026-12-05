@@ -1,7 +1,7 @@
 /* Service worker del Método De Ritmo.
    Guarda la app en el dispositivo para que funcione sin conexión.
    Al publicar una versión nueva, sube el número de VERSION para que los teléfonos la actualicen. */
-const VERSION = "deritmo-clay-v2";
+const VERSION = "deritmo-clay-v3";
 const FILES = [
   "./",
   "./index.html",

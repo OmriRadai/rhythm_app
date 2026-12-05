@@ -429,7 +429,7 @@
     .wheel-arrow { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: .9rem; line-height: .6; padding: 2px; align-self: center; }
 
     /* ---------- ESCRITORIO: tres columnas + barra arriba + pie ---------- */
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .app-layout { display: grid !important; grid-template-columns: 250px minmax(0, 1fr) 380px; grid-template-rows: auto 1fr auto;
         grid-template-areas: "side top tools" "side stage panel" "foot foot foot"; }
       .main-stage-grid { display: contents !important; }
@@ -452,7 +452,7 @@
       .app-foot { grid-area: foot; }
     }
     /* ---------- TABLETA ---------- */
-    @media (min-width: 840px) and (max-width: 1099px) {
+    @media (min-width: 840px) and (max-width: 999px) {
       .app-layout { display: flex !important; flex-direction: column; }
       #genre-tabs { display: flex !important; flex-wrap: wrap; gap: 8px; align-items: center; }
       .fam-box { display: flex; align-items: center; gap: 6px; } .side-label, .wheel-arrow { display: none; }
@@ -513,7 +513,7 @@
     .mode-pill-btn.active { background: linear-gradient(180deg, #1d8f80, #12665c) !important; }
     .inst-pattern { font-size: .68rem !important; }
     .card-chev { display: none; }
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .controls-panel { padding: 18px 16px !important; }
       #panel-genre-title { font-size: 1.35rem !important; }
     }
@@ -563,7 +563,7 @@
       box-shadow: inset 0 0 120px rgba(0,0,0,.55); }
     .clock-badge { stroke-width: 1.6; }
     #clock-svg text { font-family: "SF Pro Display", -apple-system, Inter, sans-serif; }
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .app-layout { grid-template-columns: 22% minmax(0, 1fr) 27%; max-width: 1560px; }
       .brand-name { font-size: 1.15rem; } .brand-sub { font-size: .5rem; }
       .side-label { font-size: .62rem; }
@@ -595,7 +595,7 @@
     /* ===== fidelidad OpenArt, ronda 2 ===== */
     .center-meter { fill: #9aa6b8 !important; font-weight: 600 !important; }
     .clock-sub-number { opacity: 0 !important; }
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .app-layout { border-radius: 16px; }
       .brand-name { font-size: 1.45rem !important; } .brand-sub { font-size: .56rem !important; letter-spacing: .2em; }
       .brand-ico { width: 28px; height: 28px; }
@@ -632,7 +632,7 @@
     }
 
     /* ===== fidelidad OpenArt, ronda 3: todo en una pantalla ===== */
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       body { padding: 14px; }
       .app-layout { height: calc(100vh - 28px); grid-template-rows: auto minmax(0, 1fr) auto; }
       .transport-bar, .transport-bar .transport-section:first-of-type, .transport-bar .bpm-control { flex-wrap: nowrap !important; gap: 14px; }
@@ -666,7 +666,7 @@
     .genre-tab-btn:not(.active) { background: linear-gradient(90deg, rgba(255,255,255,.035), rgba(255,255,255,0) 85%) !important; color: #c3ccd8 !important;
       border-bottom: 1px solid rgba(255,255,255,.05) !important; border-radius: 6px !important; }
     .fam-item:not(.active) { color: #9fabbb !important; }
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .family-wheel.circ { display: block !important; overflow: hidden !important; padding: 0 !important; scroll-snap-type: none !important; touch-action: none; cursor: grab; }
       .family-wheel.circ .fam-item { position: absolute !important; left: 4px; right: 4px; top: 50%; margin: -19px 0 0 !important; height: 38px; box-sizing: border-box;
         transition: none !important; will-change: transform; }
@@ -687,7 +687,7 @@
       background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.07); }
     .variant-pill button { background: none; border: none; color: #8a97ab; font-size: .7rem; font-weight: 700; padding: 5px 10px; border-radius: 7px; cursor: pointer; }
     .variant-pill button.active { background: linear-gradient(180deg, rgba(45,212,191,.28), rgba(17,105,95,.35)); color: #5eead4; }
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .brand-name { font-size: 1.55rem !important; } .brand-ico { width: 32px; height: 32px; }
       .side-label { font-size: .85rem !important; font-weight: 600 !important; letter-spacing: .02em !important; text-transform: uppercase; color: #b3bdcb !important; }
       .fam-item { font-size: 1.1rem !important; flex-basis: 38px !important; }
@@ -743,7 +743,7 @@
       .genre-tab-btn:not(.active) { background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)) !important; }
       .transport-bar { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important; }
     }
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .app-layout { grid-template-columns: 21.3% minmax(0, 1fr) 27.5% !important; grid-template-areas: "side top top" "side stage panel" "foot foot foot" !important; }
       .top-tools { display: none !important; }
       /* barra: cada elemento en la posición del diseño (porcentajes del ancho de la barra) */
@@ -772,7 +772,7 @@
     }
 
     /* ===== v19: BPM nítido + conteo 8/8 · 4/4 ===== */
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       .transport-bar .zoom-control { left: 47.4% !important; width: 18.2% !important; gap: 6px !important; }
       .transport-bar .zoom-control #zoom-slider { min-width: 0 !important; flex: 1 1 0 !important; }
       .transport-bar .bpm-pill { gap: 6px !important; padding: 0 8px 0 14px !important; }
@@ -804,7 +804,7 @@
     .metro-btn.small.num { min-width: 44px; font-weight: 800; font-size: .95rem; }
 
     /* ===== v20 ===== */
-    @media (min-width: 1100px) {
+    @media (min-width: 1000px) {
       /* BPM: número centrado y más grande */
       .transport-bar .bpm-pill { justify-content: flex-start !important; }
       .transport-bar .bpm-pill .bpm-input { flex: 1; text-align: center !important; font-size: 2.3rem !important; width: auto !important; min-width: 0;
@@ -2656,7 +2656,7 @@
       layoutFamilyWheel();
     }
     addEventListener("resize", () => layoutFamilyWheel());
-    function isWideNav() { return matchMedia("(min-width: 1100px)").matches; }
+    function isWideNav() { return matchMedia("(min-width: 1000px)").matches; }
     function styleGenreWheel() {
       const list = document.getElementById("genre-list"); if (!list || !isWideNav()) return;
       const mid = list.scrollTop + (list.firstElementChild ? list.firstElementChild.offsetTop : 0);
@@ -3316,7 +3316,7 @@ new MutationObserver(muts => {
   roots.forEach(r => r && translateNode(r));
 }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["title"] });
 function placeLang() {
-  const m = matchMedia("(max-width: 839px)").matches, wide = matchMedia("(min-width: 1100px)").matches;
+  const m = matchMedia("(max-width: 839px)").matches, wide = matchMedia("(min-width: 1000px)").matches;
   document.getElementById(m ? "lang-slot-m" : "lang-slot").appendChild(document.getElementById("lang-btn"));
   const bar = document.querySelector(".transport-bar"), tools = document.querySelector(".top-tools");
   ["metro-icon", "settings-btn", "lang-slot"].forEach(id => { const el = document.getElementById(id); (wide ? bar : tools).appendChild(el); });
@@ -3385,7 +3385,7 @@ applyLang();
   }
   function css() {
     const d = S.desk, m = S.mob, z = v => (v / 100).toFixed(3), out = [];
-    out.push("@media (min-width: 1100px) {");
+    out.push("@media (min-width: 1000px) {");
     const f = d.frame;
     if (f.pad !== 18) out.push(`body { padding: ${f.pad}px !important; }`);
     if (f.full) out.push(`.app-layout { max-width: none !important; }`);
@@ -3438,7 +3438,7 @@ applyLang();
   apply();
 
   /* ---------- panel ---------- */
-  const isDesk = () => matchMedia("(min-width: 1100px)").matches;
+  const isDesk = () => matchMedia("(min-width: 1000px)").matches;
   const rect = sel => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : { width: 0, height: 0 }; };
   let pane = null;
 
