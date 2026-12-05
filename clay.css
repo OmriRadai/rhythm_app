@@ -1,0 +1,153 @@
+@font-face{font-family:'Nunito';font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Outfit';font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Outfit';font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Outfit';font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Outfit';font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2');}
+
+/* =====================================================================
+   Método De Ritmo — new look
+   light = "Clay"  (soft pastel clay, inspired by designs 1 & 4)
+   dark  = "Obsidian" (soft-touch dark with violet light, design 2)
+   ===================================================================== */
+html[data-theme="light"] {
+  --bg:#f5e8d6; --card-bg:#fff4e6; --card-inner:#f6e6d0; --text:#3b2d22; --text-muted:#8a7461; --border:rgba(0,0,0,0);
+  --clock-ring:#e0cdb2; --clock-ray-main:#cdb897; --clock-ray-sub:#e3d3ba; --badge-bg:#fffaf2; --badge-border:#d6c1a2; --badge-text:#3b2d22; --sub-text:#a08a72;
+  --accent:#e5805c; --accent-soft:rgba(229,128,92,.16); --gold:#d9953a; --scan-color:rgba(59,45,34,.4);
+  --c-clave:#f0a93b; --c-guiro:#4db3a1; --c-bongos:#6a9be0; --c-congas:#b072d4; --c-campana:#8cc152; --c-bass:#ee6b58; --c-alt1:#f08fb0; --c-alt2:#8f96ee;
+  --body-bg: radial-gradient(1200px 820px at 50% 10%, #fcf3e6 0%, #f4e4cf 58%, #ebd5b9 100%);
+  --s1:#fff8ee; --s2:#f5e4cd; --hi:rgba(255,255,255,.92); --lo:rgba(160,110,70,.30);
+  --in-hi:rgba(255,255,255,.95); --in-lo:rgba(200,145,95,.26);
+  --well-bg:linear-gradient(145deg,#ead9c0,#f7ead7); --well-lo:rgba(160,110,70,.34); --well-hi:rgba(255,255,255,.95);
+  --nav-a:#cfe0d1; --nav-b:#abc7b3; --nav-text:#2f4a3a; --nav-muted:#587566;
+  --on-accent:#ffffff; --acc-a:#f5a98c; --acc-b:#dd6a4b; --acc-glow:rgba(229,128,92,.38); --acc-text:#b04d33;
+  --shadow-rgb:160,110,70; --groove:rgba(150,100,60,.38);
+  --slab-a:#fff9ef; --slab-b:#f0dcc2; --puff-hi:rgba(255,255,255,.95); --puff-lo:rgba(196,140,92,.40); --cast:rgba(150,100,60,.36);
+  --track:#e6d4ba; --prog-a:#f7b49a; --prog-b:#e0674a; --knob-a:#ffffff; --knob-b:#f1c8b5;
+  --face-a:#fffaf3; --face-b:#f2e3cf; --tray-lo:rgba(170,120,75,.42); --tray-hi:rgba(255,255,255,.95); --dome-a:#fffefb; --dome-b:#f1e0c8;
+  --lane-fill:#efdfc8; --lane-line:#dcc8a8; --ring-glow:none; --noise-op:.05;
+  --font: 'Nunito', sans-serif; --head-weight: 800;
+}
+html[data-theme="dark"] {
+  --bg:#12131a; --card-bg:#1b1c27; --card-inner:#161722; --text:#f2f3f8; --text-muted:#8b8fa3; --border:rgba(0,0,0,0);
+  --clock-ring:#252736; --clock-ray-main:#3a3d52; --clock-ray-sub:#2a2c3d; --badge-bg:#1a1b26; --badge-border:#34364b; --badge-text:#f2f3f8; --sub-text:#6b6f85;
+  --accent:#9b7bff; --accent-soft:rgba(155,123,255,.18); --gold:#f5b04a; --scan-color:rgba(255,255,255,.4);
+  --c-clave:#f5b04a; --c-guiro:#3fe0c8; --c-bongos:#5aa2ff; --c-congas:#c27bff; --c-campana:#8be05c; --c-bass:#ff6b78; --c-alt1:#ff9cc0; --c-alt2:#a3adff;
+  --body-bg: radial-gradient(1200px 820px at 50% 10%, #1d1e2b 0%, #12131a 58%, #0b0c11 100%);
+  --s1:#222333; --s2:#191a25; --hi:rgba(255,255,255,.05); --lo:rgba(0,0,0,.62);
+  --in-hi:rgba(255,255,255,.07); --in-lo:rgba(0,0,0,.45);
+  --well-bg:linear-gradient(145deg,#12131b,#1b1c28); --well-lo:rgba(0,0,0,.65); --well-hi:rgba(255,255,255,.05);
+  --nav-a:#222333; --nav-b:#191a25; --nav-text:#f2f3f8; --nav-muted:#8b8fa3;
+  --on-accent:#ffffff; --acc-a:#b79cff; --acc-b:#7a56f0; --acc-glow:rgba(155,123,255,.5); --acc-text:#cbbbff;
+  --shadow-rgb:0,0,0; --groove:rgba(0,0,0,.6);
+  --slab-a:#272939; --slab-b:#161720; --puff-hi:rgba(255,255,255,.09); --puff-lo:rgba(0,0,0,.65); --cast:rgba(0,0,0,.72);
+  --track:#12131a; --prog-a:#c6b0ff; --prog-b:#7a56f0; --knob-a:#ffffff; --knob-b:#d8ccff;
+  --face-a:#1d1e2a; --face-b:#12131a; --tray-lo:rgba(0,0,0,.75); --tray-hi:rgba(255,255,255,.06); --dome-a:#272939; --dome-b:#14151e;
+  --lane-fill:#222434; --lane-line:#30324a; --ring-glow:drop-shadow(0 0 7px rgba(155,123,255,.9)); --noise-op:.04;
+  --font: 'Outfit', 'Nunito', sans-serif; --head-weight: 600;
+}
+
+/* ---------- base ---------- */
+html[data-theme] body { background: var(--body-bg) !important; position: relative; }
+html[data-theme] body::after { content:""; position: fixed; inset:0; pointer-events:none; z-index:0; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: var(--noise-op); mix-blend-mode: multiply; }
+html[data-theme="dark"] body::after { mix-blend-mode: screen; }
+html[data-theme] body::before { background: none !important; }
+html[data-theme] body, html[data-theme] body * { font-family: var(--font) !important; }
+html[data-theme] .brand-name { font-weight: var(--head-weight) !important; font-size: 1.35rem !important; color: var(--text) !important; letter-spacing: -.01em !important; }
+html[data-theme] #panel-genre-title, html[data-theme] #panel-genre-title b { font-weight: var(--head-weight) !important; font-size: 1.5rem !important; color: var(--text) !important; letter-spacing: -.01em !important; }
+html[data-theme] .brand-sub, html[data-theme] .side-label, html[data-theme] .app-foot, html[data-theme] .foot-a { color: var(--text-muted) !important; }
+html[data-theme] .brand-mark { color: var(--accent) !important; }
+
+/* ---------- frame ---------- */
+html[data-theme] .app-layout { background: transparent !important; border: none !important; box-shadow: none !important; gap: 20px !important; padding: 20px !important; overflow: visible !important; max-width: 1560px !important; position: relative; z-index: 1; }
+html[data-theme] .app-layout::after { display: none !important; }
+html[data-theme] .genre-nav-bar, html[data-theme] .transport-bar, html[data-theme] .top-tools, html[data-theme] .controls-panel, html[data-theme] .app-foot {
+  background: linear-gradient(145deg, var(--s1), var(--s2)) !important; border: none !important; border-radius: 32px !important;
+  box-shadow: 10px 14px 26px var(--lo), -8px -8px 18px var(--hi), inset 5px 5px 10px var(--in-hi), inset -6px -8px 14px var(--in-lo) !important; }
+html[data-theme] .genre-nav-bar { background: linear-gradient(160deg, var(--nav-a), var(--nav-b)) !important; }
+html[data-theme] .genre-nav-bar .brand-name, html[data-theme] .genre-nav-bar .side-label { color: var(--nav-text) !important; }
+html[data-theme] .genre-nav-bar .brand-sub, html[data-theme] .genre-nav-bar .wheel-arrow, html[data-theme] .genre-nav-bar .fam-item:not(.active) { color: var(--nav-muted) !important; }
+html[data-theme] .stage-wrapper { background: none !important; }
+html[data-theme] .top-tools { padding: 10px 16px !important; }
+html[data-theme] .app-foot { border-radius: 24px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+
+/* ---------- puffy pills, chips and buttons ---------- */
+html[data-theme] .sel-chip, html[data-theme] .genre-tab-btn:not(.active) { background: linear-gradient(145deg, var(--s1), var(--s2)) !important; border: none !important; border-radius: 18px !important; color: var(--text-muted) !important; font-weight: 700 !important;
+  box-shadow: 4px 6px 12px var(--lo), -3px -3px 8px var(--hi), inset 2px 2px 4px var(--in-hi), inset -2px -3px 6px var(--in-lo) !important; }
+html[data-theme="light"] .genre-nav-bar .sel-chip:not(.active) { background: linear-gradient(145deg, #e3efe5, #bdd4c4) !important; color: var(--nav-text) !important; box-shadow: 4px 6px 12px rgba(60,100,75,.28), -3px -3px 8px rgba(255,255,255,.55), inset 2px 2px 4px rgba(255,255,255,.7), inset -2px -3px 6px rgba(90,130,105,.25) !important; }
+html[data-theme] .sel-chip.active, html[data-theme] .genre-tab-btn.active { background: linear-gradient(145deg, var(--s1), var(--s2)) !important; color: var(--acc-text) !important; font-weight: 800 !important; border: none !important;
+  box-shadow: 6px 8px 16px var(--lo), -4px -4px 10px var(--hi), inset 2px 2px 4px var(--in-hi), inset -3px -4px 8px var(--in-lo), 0 0 0 2px var(--accent-soft) !important; }
+html[data-theme] .toggle-pill, html[data-theme] .bpm-pill, html[data-theme] .mode-pill { background: var(--well-bg) !important; border: none !important; border-radius: 22px !important; padding: 4px !important;
+  box-shadow: inset 4px 5px 10px var(--well-lo), inset -3px -3px 7px var(--well-hi) !important; }
+html[data-theme] .pill-btn { border-radius: 18px !important; color: var(--text-muted) !important; font-weight: 700 !important; }
+html[data-theme] .pill-btn.active, html[data-theme] .mode-pill-btn.active, html[data-theme] #tempo-study.active, html[data-theme] #tempo-real.active, html[data-theme] .lang-seg .pill-btn.active, html[data-theme] .variant-pill button.active {
+  background: linear-gradient(160deg, var(--acc-a), var(--acc-b)) !important; color: var(--on-accent) !important;
+  box-shadow: 3px 5px 10px rgba(var(--shadow-rgb),.4), inset 2px 2px 3px rgba(255,255,255,.45), inset -2px -3px 5px rgba(0,0,0,.18) !important; }
+html[data-theme] #tempo-study:not(.active), html[data-theme] #tempo-real:not(.active) { color: var(--text-muted) !important; background: transparent !important; box-shadow: none !important; }
+html[data-theme] .bpm-input { background: transparent !important; border: none !important; color: var(--text) !important; box-shadow: none !important; font-weight: 800 !important; }
+html[data-theme] .icon-btn { background: linear-gradient(145deg, var(--s1), var(--s2)) !important; border: none !important; border-radius: 18px !important; color: var(--text-muted) !important;
+  box-shadow: 4px 6px 12px var(--lo), -3px -3px 8px var(--hi), inset 2px 2px 4px var(--in-hi), inset -2px -3px 6px var(--in-lo) !important; }
+html[data-theme] .quick-btn { background: linear-gradient(145deg, var(--s1), var(--s2)) !important; border: none !important; border-radius: 14px !important; color: var(--text-muted) !important;
+  box-shadow: 3px 4px 9px var(--lo), -2px -2px 6px var(--hi), inset 1px 1px 3px var(--in-hi), inset -1px -2px 4px var(--in-lo) !important; }
+html[data-theme] #play-btn { width: 62px !important; height: 62px !important; min-width: 62px !important; flex: 0 0 62px !important; aspect-ratio: 1 / 1; background: radial-gradient(circle at 32% 26%, var(--acc-a), var(--acc-b) 80%) !important;
+  box-shadow: 7px 10px 20px rgba(var(--shadow-rgb),.5), -4px -4px 10px var(--hi), inset 3px 4px 6px rgba(255,255,255,.5), inset -4px -5px 8px rgba(0,0,0,.25), 0 0 0 6px var(--accent-soft) !important; }
+html[data-theme] #play-icon { color: var(--on-accent) !important; }
+html[data-theme] .set-row, html[data-theme] .toggle-card .inst-name { color: var(--text) !important; }
+html[data-theme] #settings-pop { background: linear-gradient(145deg, var(--s1), var(--s2)) !important; border: none !important; border-radius: 26px !important; box-shadow: 12px 16px 34px var(--lo), -6px -6px 16px var(--hi), inset 3px 3px 6px var(--in-hi) !important; }
+html[data-theme] .switch i { background: var(--well-lo) !important; box-shadow: inset 2px 2px 4px rgba(0,0,0,.25) !important; }
+html[data-theme] .switch input:checked + i { background: var(--acc-b) !important; }
+
+/* ---------- instrument cards: each tinted by its own colour ---------- */
+html[data-theme] .toggle-card { background: linear-gradient(145deg, color-mix(in srgb, currentColor 22%, var(--s1)), color-mix(in srgb, currentColor 11%, var(--s2))) !important; border: none !important; border-radius: 26px !important;
+  box-shadow: 7px 10px 20px var(--lo), -5px -5px 12px var(--hi), inset 3px 3px 7px var(--in-hi), inset -4px -5px 10px var(--in-lo) !important; }
+html[data-theme="dark"] .toggle-card { background: linear-gradient(145deg, color-mix(in srgb, currentColor 14%, var(--s1)), var(--s2)) !important; }
+html[data-theme] .toggle-card:not(.active) { opacity: .6; filter: saturate(.55); }
+html[data-theme] .legend-icon { width: 16px !important; height: 16px !important; box-shadow: inset -2px -3px 4px rgba(0,0,0,.25), inset 2px 2px 3px rgba(255,255,255,.6), 2px 3px 5px rgba(var(--shadow-rgb),.4) !important; }
+html[data-theme] .toggle-card .mini-strip { background: var(--well-bg) !important; border: none !important; border-radius: 16px !important; box-shadow: inset 3px 4px 8px var(--well-lo), inset -2px -2px 6px var(--well-hi) !important; }
+html[data-theme] .ms-dot::before { box-shadow: 1px 2px 3px rgba(var(--shadow-rgb),.4); }
+html[data-theme] .ms-dot.off::before { background: var(--well-lo) !important; opacity: .5; box-shadow: none; }
+html[data-theme] .ms-bar { background: var(--well-lo) !important; opacity: .6; }
+html[data-theme] #zoom-slider, html[data-theme] #bpm-slider.pill-slider { background: var(--well-lo) !important; border-radius: 4px !important; box-shadow: inset 0 1px 3px rgba(0,0,0,.3) !important; }
+html[data-theme] #zoom-slider::-webkit-slider-thumb { background: radial-gradient(circle at 35% 30%, var(--acc-a), var(--acc-b)) !important; border: none !important; width: 20px !important; height: 20px !important; margin-top: -8px !important;
+  box-shadow: 2px 4px 8px rgba(var(--shadow-rgb),.5), inset 1px 1px 3px rgba(255,255,255,.55) !important; }
+html[data-theme] #bpm-slider.pill-slider::-webkit-slider-thumb { background: var(--accent) !important; box-shadow: none !important; }
+
+/* ---------- the dial ---------- */
+@media (max-width: 839px) { html[data-theme] #stage-container { width: 93% !important; margin-left: auto !important; margin-right: auto !important; } html[data-theme] .stage-wrapper { padding-bottom: 20px !important; } }
+html[data-theme] #clock-svg { overflow: visible !important; filter: none !important; }
+html[data-theme] .lane-band { display: inline !important; filter: url(#trackGroove) !important; stroke: var(--lane-fill) !important; stroke-opacity: .9 !important; }
+html[data-theme] .lane-edge { display: inline !important; filter: none !important; stroke: var(--lane-line) !important; stroke-opacity: .7 !important; stroke-width: 1 !important; }
+html[data-theme] .lane-orbit { stroke: var(--lane-line) !important; stroke-opacity: .9 !important; filter: none !important; }
+html[data-theme] #instruments-layer [id^="hit-"] { filter: url(#bevel) !important; }
+html[data-theme] .center-disc { fill: url(#dome) !important; stroke: none !important; filter: url(#domeShadow) !important; }
+html[data-theme] .center-ring { stroke: var(--track) !important; stroke-width: 3.5 !important; filter: none !important; }
+html[data-theme] .center-ring.beat { stroke: var(--accent) !important; }
+html[data-theme] .center-num { fill: var(--text) !important; font-weight: 800 !important; }
+html[data-theme] .clock-number { fill: var(--text) !important; font-weight: 800 !important; }
+html[data-theme] .clock-number.active-count { fill: #ffffff !important; }
+html[data-theme] .clock-badge { fill: var(--badge-bg); stroke: var(--badge-border); }
+html[data-theme] .clock-badge.downbeat { fill: url(#dome) !important; stroke: #e04545 !important; filter: drop-shadow(1px 2px 2px rgba(var(--shadow-rgb),.45)) !important; }
+html[data-theme] .clock-badge.now { fill: var(--accent) !important; stroke: var(--accent) !important; }
+html[data-theme] .scan-hand { stroke: var(--accent) !important; stroke-opacity: .75; stroke-width: 2.4 !important; filter: drop-shadow(1px 2px 2px rgba(var(--shadow-rgb),.35)) !important; }
+html[data-theme] #ring-prog { filter: var(--ring-glow); }
+
+/* ---------- Clay instrument illustrations in cards ---------- */
+html[data-theme] .inst-art { position: relative; flex: 0 0 auto; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 18px;
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.55), transparent 60%), color-mix(in srgb, currentColor 16%, var(--s1));
+  box-shadow: inset 2px 3px 6px rgba(255,255,255,.55), inset -3px -4px 8px rgba(var(--shadow-rgb),.18), 2px 3px 7px rgba(var(--shadow-rgb),.22); }
+html[data-theme="dark"] .inst-art { background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.14), transparent 60%), color-mix(in srgb, currentColor 20%, var(--s2)); box-shadow: inset 1px 2px 4px rgba(255,255,255,.12), inset -3px -4px 8px rgba(0,0,0,.35), 2px 4px 9px rgba(0,0,0,.4); }
+html[data-theme] .inst-art img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(1px 3px 3px rgba(var(--shadow-rgb),.35)); pointer-events: none; }
+html[data-theme] .inst-art .legend-icon { position: absolute; right: -3px; bottom: -3px; width: 13px !important; height: 13px !important; border: 2px solid var(--s1); border-radius: 50%; }
+html[data-theme] .inst-art.no-img .legend-icon { position: static; width: 18px !important; height: 18px !important; border: none; }
+html[data-theme] .toggle-card:not(.active) .inst-art img { filter: grayscale(.5) drop-shadow(1px 3px 3px rgba(var(--shadow-rgb),.25)); }
+@media (max-width: 760px) { html[data-theme] .inst-art { width: 40px; height: 40px; border-radius: 15px; } html[data-theme] .inst-art img { width: 32px; height: 32px; } }
+
+/* ---------- Gentle clay accents in the stage corners (desktop only) ---------- */
+html[data-theme] .corner-clay { position: absolute; width: 84px; height: 84px; pointer-events: none; z-index: 0; opacity: .92; filter: drop-shadow(3px 6px 6px rgba(var(--shadow-rgb),.32)); }
+html[data-theme] .corner-clay.cc-tl { top: 6px; left: 8px; transform: rotate(-14deg); }
+html[data-theme] .corner-clay.cc-br { bottom: 4px; right: 8px; transform: rotate(8deg); }
+html[data-theme="dark"] .corner-clay { opacity: .85; filter: drop-shadow(3px 6px 8px rgba(0,0,0,.55)); }
+@media (max-width: 1099px) { html[data-theme] .corner-clay { display: none; } }
+html[data-theme] .stage-wrapper { position: relative !important; }
