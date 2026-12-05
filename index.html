@@ -2516,7 +2516,10 @@
         `;
         controlsGrid.appendChild(card);
       });
+      fitCards();
+      requestAnimationFrame(() => { fitCards(); setTimeout(fitCards, 250); });
     }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCards());
 
     const GROUP_ORDER = ["Popular", "Folk", "Religioso", "Batá", "Comparsa", "Latinos"];
     const POPULAR_ORDER = ["son", "danzon", "chachacha", "chachacha_pt", "mambo", "guaracha", "bolero", "bolero_pt", "bolerocha",
@@ -2758,6 +2761,23 @@
       const dot = `<span class="legend-icon" style="background-color: ${inst.color};"></span>`;
       if (!f) return `<div class="inst-art no-img">${dot}</div>`;
       return `<div class="inst-art"><img src="img/inst-${f}.webp" alt="" width="44" height="44" loading="lazy" decoding="async">${dot}</div>`;
+    }
+
+
+    // Desktop: shrink instrument cards in steps so that every instrument of the genre is visible without scrolling
+    function fitCards() {
+      const g = controlsGrid;
+      if (!g) return;
+      if (!matchMedia("(min-width: 1000px)").matches) { delete g.dataset.density; return; }
+      for (const d of ["normal", "cozy", "compact", "snug", "dense", "tiny"]) {
+        g.dataset.density = d;
+        if (g.scrollHeight <= g.clientHeight + 1) break;
+      }
+    }
+    window.addEventListener("resize", () => { clearTimeout(window.__fitT); window.__fitT = setTimeout(fitCards, 80); });
+    if (window.ResizeObserver && controlsGrid) {
+      let busy = false;
+      new ResizeObserver(() => { if (busy) return; busy = true; requestAnimationFrame(() => { fitCards(); busy = false; }); }).observe(controlsGrid);
     }
 
     function toggleTheme() {
