@@ -1,7 +1,7 @@
 /* Service worker del Método De Ritmo.
    Guarda la app en el dispositivo para que funcione sin conexión.
    Al publicar una versión nueva, sube el número de VERSION para que los teléfonos la actualicen. */
-const VERSION = "deritmo-clay-v3";
+const VERSION = "deritmo-clay-v4";
 const FILES = [
   "./",
   "./index.html",
@@ -53,6 +53,11 @@ self.addEventListener("fetch", event => {
         return res;
       }).catch(() => caches.match("./index.html"))
     );
+    return;
+  }
+  // CSS: red primero (así los cambios de diseño llegan enseguida); imágenes y fuentes: copia guardada primero.
+  if (/\.css(\?|$)/.test(req.url)) {
+    event.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; }).catch(() => caches.match(req)));
     return;
   }
   event.respondWith(caches.match(req).then(hit => hit || fetch(req)));

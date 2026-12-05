@@ -159,6 +159,6 @@ html[data-theme] .stage-wrapper { position: relative !important; }
   html[data-theme] .toggle-card .inst-pattern { font-size: .7rem; }
   html[data-theme] .inst-art { width: 46px; height: 46px; } html[data-theme] .inst-art img { width: 37px; height: 37px; }
 }
-@media (min-width: 1000px) and (max-height: 760px) {
-  html[data-theme] #stage-container { width: calc(min(100%, 100vh - 235px) * var(--zoom)) !important; }
+@media (min-width: 1000px) {
+  html[data-theme] #stage-container { width: calc(min(100%, 100vh - 245px) * var(--zoom)) !important; }
 }
